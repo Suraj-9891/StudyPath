@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="STUDY_PATH_2026.png" type="image/x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Edu+SA+Beginner:wght@400;500;600;700&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <title>StudyPath</title>
+      <!-- Font Awesome CDN for digital symbols -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      integrity="sha512-p6hX0Mj3lK2/q4YxXhT6rY1OB2Y9J1K4pq4z+1YcYjXZ06M+4l2q9FhKkOY6E2A+82zR1xWzXZZ5yJhw6V7+Kw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <style>
+      /* Popup style */
+      #warning-popup {
+        position: fixed;
+        top: 15px;
+        right: 15px;
+        background: linear-gradient(135deg, #ff416c, #ff4b2b);
+        color: #fff;
+        font-family: 'Inter', sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        padding: 12px 22px;
+        border-radius: 8px;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        z-index: 9999;
+        display: none;
+        align-items: center;
+        gap: 10px;
+        animation: slidein 0.4s ease-in-out;
+      }
+
+      #warning-popup span {
+        font-size: 20px;
+      }
+
+      @keyframes slidein {
+        from { opacity: 0; transform: translateX(50px); }
+        to { opacity: 1; transform: translateX(0); }
+      }
+    </style>
+  </head>
+
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+
+    <div id="warning-popup">
+     <span>🔒</span> Security Alert: Unauthorized access!
+    </div>
+
+    <script>
+      const popup = document.getElementById('warning-popup');
+      let hideTimeout;
+
+      function showWarning() {
+        // Show popup
+        popup.style.display = 'flex';
+        // Clear previous timeout if any
+        if (hideTimeout) clearTimeout(hideTimeout);
+        // Hide popup after 2 seconds
+        hideTimeout = setTimeout(() => {
+          popup.style.display = 'none';
+        }, 2000);
+      }
+
+      document.addEventListener('keydown', function (e) {
+        // Ignore page refresh keys: F5, Ctrl+R, Cmd+R
+        if (
+          e.key === 'F5' ||
+          (e.ctrlKey && e.key.toLowerCase() === 'r') ||
+          (e.metaKey && e.key.toLowerCase() === 'r')
+        ) {
+          return; // Do nothing on refresh
+        }
+
+        // Detect DevTools and View Source
+        if (
+          e.key === "F12" || 
+          (e.ctrlKey && e.shiftKey && ['I','J','C'].includes(e.key.toUpperCase())) ||
+          (e.metaKey && e.altKey && ['I','J','C'].includes(e.key.toUpperCase())) ||
+          (e.ctrlKey && e.key.toUpperCase() === 'U') ||
+          (e.metaKey && e.key.toUpperCase() === 'U')
+        ) {
+          e.preventDefault(); // Prevent DevTools/View Source
+          showWarning();
+        }
+      });
+
+      // Disable right-click
+      document.addEventListener('contextmenu', function (e) {
+        e.preventDefault();
+        showWarning();
+      });
+    </script>
+  </body>
+</html>
